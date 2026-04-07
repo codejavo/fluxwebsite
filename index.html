@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLUX — Serviços</title>
+    <title>FLUX — Soluções Digitais</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap"
         rel="stylesheet">
@@ -111,6 +111,46 @@
             text-shadow:
                 0.04em 0 0 var(--flux),
                 -0.04em 0 0 var(--sol);
+            display: inline-block;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        /* GLITCH HOVER EFFECT */
+        .hero-logo:hover {
+            animation: light-glitch 0.25s infinite linear alternate-reverse;
+        }
+
+        @keyframes light-glitch {
+            0% {
+                text-shadow: 0.04em 0 0 var(--flux), -0.04em 0 0 var(--sol);
+                transform: translate(0, 0);
+            }
+
+            20% {
+                text-shadow: -0.04em 0.02em 0 var(--flux), 0.04em -0.02em 0 var(--sol);
+                transform: translate(-1px, 1px);
+            }
+
+            40% {
+                text-shadow: 0.05em -0.01em 0 var(--flux), -0.03em 0.03em 0 var(--sol);
+                transform: translate(1px, -1px);
+            }
+
+            60% {
+                text-shadow: -0.03em 0 0 var(--flux), 0.05em 0.02em 0 var(--sol);
+                transform: translate(-1px, -1px);
+            }
+
+            80% {
+                text-shadow: 0.04em 0.02em 0 var(--flux), -0.04em -0.01em 0 var(--sol);
+                transform: translate(1px, 1px);
+            }
+
+            100% {
+                text-shadow: -0.02em 0 0 var(--flux), 0.03em 0 0 var(--sol);
+                transform: translate(0, 0);
+            }
         }
 
         .hero-tagline {
@@ -127,8 +167,6 @@
             color: var(--bone);
             font-weight: 500;
         }
-
-
 
         /* ── CARDS SECTION ── */
         .cards-section {
@@ -474,7 +512,6 @@
                     }
                 </style>
             </defs>
-
             <!-- Wave set 1 — horizontal flowing -->
             <path class="wave" d="M-100,120 C200,80 400,160 700,120 S1100,80 1540,130" />
             <path class="wave" d="M-100,200 C150,160 380,240 680,195 S1080,155 1540,205" />
@@ -507,73 +544,37 @@
 
         <!-- ── HERO ── -->
         <section class="hero">
-            <div class="hero-eyebrow">Cardápio de Serviços</div>
+            <div class="hero-eyebrow">Soluções Digitais</div>
             <div class="hero-logo">
                 FLUX
             </div>
             <div class="hero-tagline">
-                Design que se move.
+                Design voltado à conversão. Automação de alta performance.
             </div>
         </section>
-
-
 
         <!-- ── CARDS ── -->
         <div class="cards-section">
 
-            <!-- CARD 01 — AUTOMAÇÃO -->
-            <div class="card sol">
-                <div class="card-accent"></div>
-                <div class="card-inner">
-                    <div class="card-left">
-                        <div class="card-num">01</div>
-                        <div class="card-title">Automação<br>de Lead</div>
-                        <p class="card-desc">Seu WhatsApp trabalha enquanto você descansa. O sistema qualifica o lead,
-                            responde as perguntas básicas e te avisa só quando o contato está pronto para conversar.</p>
-                        <ul class="deliverables">
-                            <li>Fluxo n8n configurado: recebe → qualifica → notifica</li>
-                            <li>Notificação via e-mail ou Telegram ao qualificar</li>
-                            <li>Leads organizados automaticamente em planilha</li>
-                            <li>1 rodada de ajustes em até 7 dias</li>
-                        </ul>
-                        <a class="cta-btn sol-btn"
-                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Automa%C3%A7%C3%A3o%20de%20Lead%20(R%24%20612)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
-                            target="_blank" rel="noopener">
-                            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                            </svg>
-                            Quero esse serviço
-                        </a>
-                    </div>
-                    <div class="price-block">
-                        <div class="price-label">Investimento</div>
-                        <div class="price-val">R$650</div>
-                        <div class="price-sub">Entrega em 48h</div>
-                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CARD 02 — LANDING PAGE -->
+            <!-- CARD 01 — LANDING PAGE -->
             <div class="card flux">
                 <div class="card-accent"></div>
                 <div class="card-inner">
                     <div class="card-left">
-                        <div class="card-num">02</div>
-                        <div class="card-title">Landing Page<br>Profissional</div>
-                        <p class="card-desc">Uma página que converte — mobile-first, com design que impressiona e
-                            formulário conectado direto ao seu WhatsApp. Seu negócio na internet em 72 horas.</p>
+                        <div class="card-num">01</div>
+                        <div class="card-title">Landing Page<br>de Alta Conversão</div>
+                        <p class="card-desc">Desenvolvimento de páginas com arquitetura mobile-first, design estratégico
+                            e integração direta com seu funil de vendas. Estruturamos a presença digital do seu negócio
+                            de forma escalável e otimizada.</p>
                         <ul class="deliverables">
-                            <li>Design responsivo (mobile + desktop) de alto padrão</li>
-                            <li>Copywriting estruturado a partir do seu briefing</li>
-                            <li>Formulário integrado ao WhatsApp, e-mail ou Sheets</li>
-                            <li>Entrega do código ou hospedagem orientada</li>
-                            <li>1 rodada de ajustes em até 7 dias</li>
+                            <li>Design UI/UX responsivo (Mobile & Desktop) de alto padrão</li>
+                            <li>Copywriting estruturado com base em análise de briefing</li>
+                            <li>Formulário integrado de forma nativa ao WhatsApp, E-mail ou Sheets</li>
+                            <li>Fornecimento do código-fonte ou assessoria para hospedagem</li>
+                            <li>1 rodada de revisão estrutural em até 7 dias úteis</li>
                         </ul>
                         <a class="cta-btn flux-btn"
-                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Landing%20Page%20Profissional%20(R%24%201.020)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
+                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Landing%20Page%20Profissional%20(R%24%201.060)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
                             target="_blank" rel="noopener">
                             <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -592,24 +593,61 @@
                 </div>
             </div>
 
+            <!-- CARD 02 — AUTOMAÇÃO -->
+            <div class="card sol">
+                <div class="card-accent"></div>
+                <div class="card-inner">
+                    <div class="card-left">
+                        <div class="card-num">02</div>
+                        <div class="card-title">Automação de Atendimento<br>e Qualificação</div>
+                        <p class="card-desc">Sistemas inteligentes integrados ao seu WhatsApp. O fluxo automatizado
+                            qualifica leads, realiza o primeiro contato de triagem e envia notificações em tempo real
+                            apenas quando o prospecto atinge o perfil de fechamento.</p>
+                        <ul class="deliverables">
+                            <li>Desenvolvimento de fluxo via n8n: Recepção → Qualificação → Notificação</li>
+                            <li>Configuração de alertas via E-mail ou Telegram para conversões qualificadas</li>
+                            <li>Alimentação automatizada de contatos e histórico em planilha (CRM)</li>
+                            <li>1 rodada de ajustes técnicos em até 7 dias úteis</li>
+                        </ul>
+                        <a class="cta-btn sol-btn"
+                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Automa%C3%A7%C3%A3o%20de%20Atendimento%20(R%24%20650)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
+                            target="_blank" rel="noopener">
+                            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg>
+                            Quero esse serviço
+                        </a>
+                    </div>
+                    <div class="price-block">
+                        <div class="price-label">Investimento</div>
+                        <div class="price-val">R$650</div>
+                        <div class="price-sub">Entrega em 48h</div>
+                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- CARD 03 — COMBO -->
             <div class="card combo">
                 <div class="card-accent"></div>
                 <div class="card-inner">
                     <div class="card-left">
-                        <div class="badge-popular">Mais completo</div>
+                        <div class="badge-popular">Solução Integrada</div>
                         <div class="card-num">03</div>
-                        <div class="card-title">Combo<br>Completo</div>
-                        <p class="card-desc">A solução inteira: página que atrai, formulário que captura e automação que
-                            já entra em contato com o lead antes de você precisar fazer nada. Do pixel ao processo.</p>
+                        <div class="card-title">Combo Completo:<br>Página + Automação</div>
+                        <p class="card-desc">A solução ponta a ponta para o seu ecossistema digital. Atração através de
+                            uma Landing Page de alta performance e retenção com um sistema de qualificação automatizado.
+                            Do pixel ao processo comercial final.</p>
                         <ul class="deliverables">
-                            <li>Tudo do serviço 01 + tudo do serviço 02, integrados.</li>
-                            <li>Lead entra → é capturado → recebe follow-up em 24h.</li>
-                            <li>Notificação instantânea quando lead qualifica.</li>
-                            <li>+ 2 rodadas de ajustes em até 14 dias da entrega.</li>
+                            <li>Inclusão integral dos entregáveis dos planos Landing Page e Automação</li>
+                            <li>Integração nativa: captura do lead via página e follow-up automático via WhatsApp</li>
+                            <li>Gatilhos de notificação instantânea no momento da conversão qualificada</li>
+                            <li>+ 2 rodadas de revisões técnicas e estruturais em até 14 dias pós-entrega</li>
                         </ul>
                         <a class="cta-btn combo-btn"
-                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Combo%20Completo%20(Landing%20Page%20%2B%20Automa%C3%A7%C3%A3o%2C%20R%24%201.531)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
+                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Combo%20Completo%20(Landing%20Page%20%2B%20Automa%C3%A7%C3%A3o%2C%20R%24%201.550)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
                             target="_blank" rel="noopener">
                             <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -622,8 +660,8 @@
                     <div class="price-block">
                         <div class="price-label">Investimento</div>
                         <div class="price-val">R$1.550</div>
-                        <div class="price-sub">Entrega em 5 dias úteis.</div>
-                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo.</div>
+                        <div class="price-sub">Entrega em 5 dias úteis</div>
+                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo</div>
                     </div>
                 </div>
             </div>
@@ -633,10 +671,13 @@
         <!-- ── FOOTER ── -->
         <div class="footer-strip">
             <div class="footer-logo">
-                <span class="f">FLUX</span><span style="color:#2a2a27;">by</span><span class="dust">Crisol 2026</span>
+                <span class="f">FLUX</span><span style="color:#2a2a27;"> by </span><span class="dust">Crisol 2026</span>
             </div>
-            <div class="footer-sub">Design que se move. Automação que entrega.</div>
-            <div> https://www.linkedin.com/in/sammydg/ </div>
+            <div class="footer-sub">Design voltado à conversão. Automação de alta performance.</div>
+            <div style="margin-top: 0.5rem; font-size: 0.8rem;">
+                <a href="https://www.linkedin.com/in/sammydg/"
+                    style="color: var(--flux); text-decoration: none;">https://www.linkedin.com/in/sammydg/</a>
+            </div>
             <div class="footer-note">Escopo fechado · Prazo real · Preço fixo · 50% IN, 50% OUT.</div>
         </div>
 
