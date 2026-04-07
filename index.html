@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUX — Serviços</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --void: #080808;
+            --obsidian: #111110;
+            --carbon: #1a1a18;
+            --ash: #33332f;
+            --dust: #6e6e66;
+            --fog: #a8a8a0;
+            --bone: #f6f3eb;
+            --cream: #ffffff;
+            --sol: #d4921c;
+            --sol-glow: #e8a82a;
+            --flux: #00c49a;
+            --flux-dim: #007a60;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--void);
+            color: var(--bone);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── WAVE BACKGROUND ── */
+        .wave-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .wave-bg svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.045;
+        }
+
+        /* ── LAYOUT ── */
+        .page {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 1rem 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--flux);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            width: 2.5rem;
+            height: 1px;
+            background: var(--flux);
+            opacity: 0.5;
+        }
+
+        .hero-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 16vw, 9rem);
+            letter-spacing: 0.08em;
+            line-height: 0.9;
+            margin-bottom: 0.6rem;
+            color: var(--cream);
+            text-shadow:
+                0.04em 0 0 var(--flux),
+                -0.04em 0 0 var(--sol);
+        }
+
+        .hero-tagline {
+            font-family: 'Outfit', sans-serif;
+            font-style: normal;
+            font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+            font-weight: 300;
+            color: var(--fog);
+            margin-bottom: 3rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-tagline strong {
+            color: var(--bone);
+            font-weight: 500;
+        }
+
+
+
+        /* ── CARDS SECTION ── */
+        .cards-section {
+            padding: 0 1.5rem 5rem;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ── CARD ── */
+        .card {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--ash);
+            background: var(--carbon);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card.sol:hover {
+            border-color: var(--sol);
+        }
+
+        .card.flux:hover {
+            border-color: var(--flux);
+        }
+
+        .card.combo:hover {
+            border-color: var(--sol);
+        }
+
+        /* top accent curve bar */
+        .card-accent {
+            height: 4px;
+            width: 100%;
+        }
+
+        .card.sol .card-accent {
+            background: var(--sol);
+        }
+
+        .card.flux .card-accent {
+            background: var(--flux);
+        }
+
+        .card.combo .card-accent {
+            background: linear-gradient(90deg, var(--sol) 0%, var(--flux) 100%);
+        }
+
+        .card-inner {
+            padding: 2rem 2rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .card-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            color: var(--ash);
+            margin-bottom: 0.4rem;
+            transition: color 0.3s;
+        }
+
+        .card:hover .card-num {
+            color: var(--dust);
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            letter-spacing: 0.04em;
+            line-height: 0.95;
+            color: var(--bone);
+            margin-bottom: 0.8rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--fog);
+            line-height: 1.65;
+            margin-bottom: 1.2rem;
+            max-width: 52ch;
+        }
+
+        /* deliverables */
+        .deliverables {
+            list-style: none;
+            margin-bottom: 1.4rem;
+        }
+
+        .deliverables li {
+            font-size: 0.82rem;
+            color: var(--fog);
+            padding: 0.32rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+            line-height: 1.4;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .deliverables li:last-child {
+            border-bottom: none;
+        }
+
+        .deliverables li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-size: 0.75rem;
+        }
+
+        .card.sol .deliverables li::before {
+            color: var(--sol);
+        }
+
+        .card.flux .deliverables li::before {
+            color: var(--flux);
+        }
+
+        .card.combo .deliverables li::before {
+            color: var(--sol);
+        }
+
+        /* price block */
+        .price-block {
+            text-align: right;
+            min-width: 130px;
+        }
+
+        .price-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--dust);
+            margin-bottom: 0.3rem;
+        }
+
+        .price-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            letter-spacing: 0.04em;
+            line-height: 1;
+        }
+
+        .card.sol .price-val {
+            color: var(--sol);
+        }
+
+        .card.flux .price-val {
+            color: var(--flux);
+        }
+
+        .card.combo .price-val {
+            background: linear-gradient(135deg, var(--sol), var(--flux));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-sub {
+            font-size: 0.68rem;
+            color: var(--dust);
+            letter-spacing: 0.08em;
+            margin-top: 0.2rem;
+        }
+
+        /* badge popular */
+        .badge-popular {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.7rem;
+            border-radius: 99px;
+            background: rgba(212, 146, 28, 0.12);
+            border: 1px solid rgba(212, 146, 28, 0.3);
+            color: var(--sol-glow);
+            margin-bottom: 1rem;
+        }
+
+        .badge-popular::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--sol-glow);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        /* ── CTA BUTTON ── */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.8rem 1.6rem;
+            border-radius: 99px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .cta-btn.sol-btn {
+            background: var(--sol);
+            color: var(--void);
+        }
+
+        .cta-btn.sol-btn:hover {
+            background: var(--sol-glow);
+            transform: scale(1.04);
+            box-shadow: 0 0 24px rgba(212, 146, 28, 0.3);
+        }
+
+        .cta-btn.flux-btn {
+            background: var(--flux);
+            color: var(--void);
+        }
+
+        .cta-btn.flux-btn:hover {
+            background: #00d4aa;
+            transform: scale(1.04);
+            box-shadow: 0 0 24px rgba(0, 196, 154, 0.3);
+        }
+
+        .cta-btn.combo-btn {
+            background: linear-gradient(90deg, var(--sol), var(--flux));
+            color: var(--void);
+        }
+
+        .cta-btn.combo-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 28px rgba(212, 146, 28, 0.25), 0 0 28px rgba(0, 196, 154, 0.15);
+        }
+
+        /* whatsapp icon */
+        .wa-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* ── FOOTER STRIP ── */
+        .footer-strip {
+            border-top: 1px solid var(--ash);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.08em;
+            color: var(--bone);
+        }
+
+        .footer-logo .c {
+            color: var(--sol);
+        }
+
+        .footer-logo .f {
+            color: var(--flux);
+        }
+
+        .footer-sub {
+            font-size: 0.72rem;
+            color: var(--dust);
+            margin-top: 0.3rem;
+            font-style: italic;
+            font-family: 'Instrument Serif', serif;
+        }
+
+        .footer-note {
+            font-size: 0.68rem;
+            color: var(--dust);
+            margin-top: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .card-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .price-block {
+                text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 3.5rem 1.5rem 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── WAVE BACKGROUND ── -->
+    <div class="wave-bg">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <style>
+                    .wave {
+                        fill: none;
+                        stroke: #ffffff;
+                        stroke-width: 1.2;
+                    }
+                </style>
+            </defs>
+
+            <!-- Wave set 1 — horizontal flowing -->
+            <path class="wave" d="M-100,120 C200,80 400,160 700,120 S1100,80 1540,130" />
+            <path class="wave" d="M-100,200 C150,160 380,240 680,195 S1080,155 1540,205" />
+            <path class="wave" d="M-100,280 C180,240 420,320 720,275 S1120,235 1540,285" />
+            <path class="wave" d="M-100,360 C160,320 400,400 700,355 S1100,315 1540,360" />
+            <path class="wave" d="M-100,440 C200,400 430,480 730,440 S1130,395 1540,445" />
+            <path class="wave" d="M-100,520 C170,480 410,560 710,515 S1110,475 1540,520" />
+            <path class="wave" d="M-100,600 C190,560 430,640 730,598 S1130,555 1540,605" />
+            <path class="wave" d="M-100,680 C200,645 440,720 740,678 S1140,635 1540,685" />
+            <path class="wave" d="M-100,760 C180,725 420,800 720,760 S1120,720 1540,765" />
+            <path class="wave" d="M-100,840 C200,806 440,880 740,840 S1140,800 1540,845" />
+
+            <!-- Wave set 2 — tighter, offset -->
+            <path class="wave" stroke-width="0.6" d="M-100,150 C250,110 470,190 770,148 S1170,108 1540,158" />
+            <path class="wave" stroke-width="0.6" d="M-100,310 C220,270 450,350 750,308 S1150,268 1540,318" />
+            <path class="wave" stroke-width="0.6" d="M-100,470 C230,430 460,510 760,468 S1160,428 1540,478" />
+            <path class="wave" stroke-width="0.6" d="M-100,630 C240,592 470,665 770,628 S1170,588 1540,638" />
+            <path class="wave" stroke-width="0.6" d="M-100,800 C235,762 468,835 768,795 S1168,755 1540,805" />
+
+            <!-- Accent wave — sol colored -->
+            <path fill="none" stroke="#d4921c" stroke-width="0.8" opacity="0.35"
+                d="M-100,390 C300,340 560,440 860,390 S1260,340 1540,395" />
+            <!-- Accent wave — flux colored -->
+            <path fill="none" stroke="#00c49a" stroke-width="0.8" opacity="0.25"
+                d="M-100,540 C280,490 530,590 830,540 S1230,490 1540,545" />
+        </svg>
+    </div>
+
+    <div class="page">
+
+        <!-- ── HERO ── -->
+        <section class="hero">
+            <div class="hero-eyebrow">Cardápio de Serviços</div>
+            <div class="hero-logo">
+                FLUX
+            </div>
+            <div class="hero-tagline">
+                Design que se move.
+            </div>
+        </section>
+
+
+
+        <!-- ── CARDS ── -->
+        <div class="cards-section">
+
+            <!-- CARD 01 — AUTOMAÇÃO -->
+            <div class="card sol">
+                <div class="card-accent"></div>
+                <div class="card-inner">
+                    <div class="card-left">
+                        <div class="card-num">01</div>
+                        <div class="card-title">Automação<br>de Lead</div>
+                        <p class="card-desc">Seu WhatsApp trabalha enquanto você descansa. O sistema qualifica o lead,
+                            responde as perguntas básicas e te avisa só quando o contato está pronto para conversar.</p>
+                        <ul class="deliverables">
+                            <li>Fluxo n8n configurado: recebe → qualifica → notifica</li>
+                            <li>Notificação via e-mail ou Telegram ao qualificar</li>
+                            <li>Leads organizados automaticamente em planilha</li>
+                            <li>1 rodada de ajustes em até 7 dias</li>
+                        </ul>
+                        <a class="cta-btn sol-btn"
+                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Automa%C3%A7%C3%A3o%20de%20Lead%20(R%24%20612)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
+                            target="_blank" rel="noopener">
+                            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg>
+                            Quero esse serviço
+                        </a>
+                    </div>
+                    <div class="price-block">
+                        <div class="price-label">Investimento</div>
+                        <div class="price-val">R$650</div>
+                        <div class="price-sub">Entrega em 48h</div>
+                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 02 — LANDING PAGE -->
+            <div class="card flux">
+                <div class="card-accent"></div>
+                <div class="card-inner">
+                    <div class="card-left">
+                        <div class="card-num">02</div>
+                        <div class="card-title">Landing Page<br>Profissional</div>
+                        <p class="card-desc">Uma página que converte — mobile-first, com design que impressiona e
+                            formulário conectado direto ao seu WhatsApp. Seu negócio na internet em 72 horas.</p>
+                        <ul class="deliverables">
+                            <li>Design responsivo (mobile + desktop) de alto padrão</li>
+                            <li>Copywriting estruturado a partir do seu briefing</li>
+                            <li>Formulário integrado ao WhatsApp, e-mail ou Sheets</li>
+                            <li>Entrega do código ou hospedagem orientada</li>
+                            <li>1 rodada de ajustes em até 7 dias</li>
+                        </ul>
+                        <a class="cta-btn flux-btn"
+                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Landing%20Page%20Profissional%20(R%24%201.020)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
+                            target="_blank" rel="noopener">
+                            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg>
+                            Quero esse serviço
+                        </a>
+                    </div>
+                    <div class="price-block">
+                        <div class="price-label">Investimento</div>
+                        <div class="price-val">R$1.060</div>
+                        <div class="price-sub">Entrega em 72h</div>
+                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 03 — COMBO -->
+            <div class="card combo">
+                <div class="card-accent"></div>
+                <div class="card-inner">
+                    <div class="card-left">
+                        <div class="badge-popular">Mais completo</div>
+                        <div class="card-num">03</div>
+                        <div class="card-title">Combo<br>Completo</div>
+                        <p class="card-desc">A solução inteira: página que atrai, formulário que captura e automação que
+                            já entra em contato com o lead antes de você precisar fazer nada. Do pixel ao processo.</p>
+                        <ul class="deliverables">
+                            <li>Tudo do serviço 01 + tudo do serviço 02, integrados.</li>
+                            <li>Lead entra → é capturado → recebe follow-up em 24h.</li>
+                            <li>Notificação instantânea quando lead qualifica.</li>
+                            <li>+ 2 rodadas de ajustes em até 14 dias da entrega.</li>
+                        </ul>
+                        <a class="cta-btn combo-btn"
+                            href="https://wa.me/5561998391244?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20Combo%20Completo%20(Landing%20Page%20%2B%20Automa%C3%A7%C3%A3o%2C%20R%24%201.531)%20da%20Crisol%2F%2FFLUX.%20Podemos%20conversar%3F"
+                            target="_blank" rel="noopener">
+                            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg>
+                            Quero o combo completo!
+                        </a>
+                    </div>
+                    <div class="price-block">
+                        <div class="price-label">Investimento</div>
+                        <div class="price-val">R$1.550</div>
+                        <div class="price-sub">Entrega em 5 dias úteis.</div>
+                        <div class="price-sub" style="margin-top:0.4rem;">Preço fixo.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── FOOTER ── -->
+        <div class="footer-strip">
+            <div class="footer-logo">
+                <span class="f">FLUX</span><span style="color:#2a2a27;">by</span><span class="dust">Crisol 2026</span>
+            </div>
+            <div class="footer-sub">Design que se move. Automação que entrega.</div>
+            <div> https://www.linkedin.com/in/sammydg/ </div>
+            <div class="footer-note">Escopo fechado · Prazo real · Preço fixo · 50% IN, 50% OUT.</div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
